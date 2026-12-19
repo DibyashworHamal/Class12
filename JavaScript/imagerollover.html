@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Rollover Effect</title>
+</head>
+<body>
+
+    <h2>Image Rollover Demo</h2>
+    <p>Hover your mouse over the picture below:</p>
+
+    <!-- The Image Tag -->
+    <img id="myImage" 
+         src="Pictures/image1.jpg" 
+         width="200" 
+         height="200"
+         onmouseover="changeImage()" 
+         onmouseout="resetImage()">
+
+    <br><br>
+    <div id="status">Current: Picture 1</div>
+
+    <script>
+        // 1. Function to switch to Picture 2 on hover
+        function changeImage() {
+            document.getElementById("myImage").src = 
+                "Pictures/image2.jpg";
+            
+            document.getElementById("status").innerHTML = "Current: Picture 2 (Mouse is OVER)";
+        }
+
+        // 2. Function to switch back to Picture 1 when mouse leaves
+        function resetImage() {
+            document.getElementById("myImage").src = 
+                "Pictures/image1.jpg";
+
+            document.getElementById("status").innerHTML = "Current: Picture 1 (Mouse is OUT)";
+        }
+    </script>
+
+</body>
+</html>

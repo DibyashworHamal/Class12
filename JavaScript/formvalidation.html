@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form Validation</title>
+</head>
+<body>
+
+    <h2>User Registration Form</h2>
+    <div id="errorMessage"></div><br>
+
+    <form onsubmit="return validateForm(event)">
+
+        Username: <br>
+        <input type="text" id="uname"><br><br>
+
+        Password: <br>
+        <input type="password" id="pass"><br><br>
+
+        Retype Password: <br>
+        <input type="password" id="cpass"><br><br>
+
+        <input type="submit" value="Register">
+
+    </form>
+
+    <script>
+        function validateForm(event) {
+            let username = document.getElementById("uname").value;
+            let password = document.getElementById("pass").value;
+            let confirmPassword = document.getElementById("cpass").value;
+
+            let errorBox = document.getElementById("errorMessage");
+
+            if (username === "") {
+                errorBox.innerHTML = "<b>Error:</b> Username cannot be empty!";
+                return false;
+            }
+
+            if (password.length < 6) {
+                errorBox.innerHTML = "<b>Error:</b> Password must be at least 6 characters long!";
+                return false; // Stop form submission
+            }
+
+            if (password !== confirmPassword) {
+                errorBox.innerHTML = "<b>Error:</b> Passwords do not match!";
+                return false; // Stop form submission
+            }
+
+            errorBox.innerHTML = "<b>Success:</b> Form validated successfully!";
+            event.preventDefault(); // Prevent actual form submission for demonstration
+            return true; // Allow form submission
+        }
+    </script>
+
+</body>
+</html>
